@@ -2,7 +2,7 @@ menu "KernelSU"
 
 config KSU
 	tristate "KernelSU function support"
-	default y
+	default n
 	help
 	  Enable kernel-level root privileges on Android System.
 	  Requires CONFIG_KPROBES for kernel hooking support.
@@ -37,16 +37,16 @@ config KSU_DISABLE_POLICY
 menu "KernelSU - SUSFS"
 config KSU_SUSFS
 	bool "KernelSU addon - SUSFS"
-	depends on KSU
+	depends on KSU=y
 	depends on THREAD_INFO_IN_TASK
-	default y
+	default n
 	help
 	  Patch and Enable SUSFS to kernel with KernelSU.
 
 config KSU_SUSFS_SUS_PATH
 	bool "Enable to hide suspicious path"
 	depends on KSU_SUSFS
-	default y
+	default n
 	help
 	  - Allow hiding the user-defined path and all its sub-paths from various system calls.
 	  - Use "add_sus_path_loop" instead of "add_sus_path" if the user-defined path is frequently modified.
@@ -57,7 +57,7 @@ config KSU_SUSFS_SUS_PATH
 config KSU_SUSFS_SUS_MOUNT
 	bool "Enable to hide suspicious mounts"
 	depends on KSU_SUSFS
-	default y
+	default n
 	help
 	  - Automatically assign fake mnt_id and fake mnt_group_id for mounts mounted by ksu process until
 	    /sdcard is  decrypted, this is to evade from mnt_id/mnt_group_id gap detections.
@@ -67,7 +67,7 @@ config KSU_SUSFS_SUS_MOUNT
 config KSU_SUSFS_SUS_KSTAT
 	bool "Enable to spoof suspicious kstat"
 	depends on KSU_SUSFS
-	default y
+	default n
 	help
 	  - Allow spoofing the kstat of user-defined file/directory.
 	  - Effective on all processes with (uid % 100000) >= 10000.
@@ -75,7 +75,7 @@ config KSU_SUSFS_SUS_KSTAT
 config KSU_SUSFS_SPOOF_UNAME
 	bool "Enable to spoof uname"
 	depends on KSU_SUSFS
-	default y
+	default n
 	help
 	  - Allow spoofing the string returned by uname syscall to user-defined string.
 	  - Effective on all processes.
@@ -83,14 +83,14 @@ config KSU_SUSFS_SPOOF_UNAME
 config KSU_SUSFS_ENABLE_LOG
 	bool "Enable logging susfs log to kernel"
 	depends on KSU_SUSFS
-	default y
+	default n
 	help
 	  - Allow logging susfs log to kernel, uncheck it to completely disable all susfs log.
 
 config KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS
 	bool "Enable to automatically hide ksu and susfs symbols from /proc/kallsyms"
 	depends on KSU_SUSFS
-	default y
+	default n
 	help
 	  - Automatically hide ksu and susfs symbols from '/proc/kallsyms'.
 	  - Effective on all processes.
@@ -98,7 +98,7 @@ config KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS
 config KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG
 	bool "Enable to spoof /proc/bootconfig (gki) or /proc/cmdline (non-gki)"
 	depends on KSU_SUSFS
-	default y
+	default n
 	help
 	  - Spoof the output of /proc/bootconfig (gki) or /proc/cmdline (non-gki) with a user-defined file.
 	  - Effective on all processes.
@@ -106,7 +106,7 @@ config KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG
 config KSU_SUSFS_OPEN_REDIRECT
 	bool "Enable to redirect a path to be opened with another path"
 	depends on KSU_SUSFS
-	default y
+	default n
 	help
 	  - Allow redirecting a target path to be opened with another user-defined path.
 	  - Both target path and redirected path must be existed before they can be added to the kernel.
@@ -117,7 +117,7 @@ config KSU_SUSFS_OPEN_REDIRECT
 config KSU_SUSFS_SUS_MAP
 	bool "Enable to hide some mmapped real file from different proc maps interfaces"
 	depends on KSU_SUSFS
-	default y
+	default n
 	help
 	  - Allow hiding mmapped real file from /proc/<pid>/[maps|smaps|smaps_rollup|map_files|mem|pagemap]
 	  - It does NOT support hiding for anon memory.
